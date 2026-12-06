@@ -1,5 +1,7 @@
+import os
 import sys
 import math
+from openai import OpenAI
 from pydantic import BaseModel, Field
 from litellm import completion
 from dotenv import load_dotenv
@@ -10,7 +12,12 @@ from implementation.answer import answer_question, fetch_context
 
 load_dotenv(override=True)
 
-MODEL = "gpt-4.1-nano"
+openrouter_api_key = os.getenv('OPENROUTER_API_KEY')
+openrouter_url = "https://openrouter.ai/api/v1"
+openrouter = OpenAI(base_url=openrouter_url, api_key=openrouter_api_key)
+
+# MODEL = "gpt-4.1-nano"
+MODEL = "auto"
 db_name = "vector_db"
 
 
